@@ -1834,31 +1834,37 @@
                                                                 if ($time_in->time_in != null)
                                                                 {
                                                                     $employee_schedule_before = employeeSchedule($schedules,date('Y-m-d',strtotime("-1 day",strtotime($date_r))),$emp->schedule_id, $emp->employee_code);
-                                                                    
-                                                                    if ($employee_schedule_before->time_in_to > $employee_schedule_before->time_out_to)
+                                                                    if (
+                                                                            $employee_schedule_before &&
+                                                                            $employee_schedule_before->time_in_to != null &&
+                                                                            $employee_schedule_before->time_out_to != null
+                                                                        )
                                                                     {
-                                                                        $schedule_in = strtotime($date_r." ".$employee_schedule_before->time_in_to);
-                                                                        $schedule_out = strtotime($date_r." ".$employee_schedule_before->time_out_to)+86400;
-                                                                        // dd($schedule_in, $schedule_out);
-                                                                        if ($employee_schedule_before->time_in_to != null)
+                                                                        if ($employee_schedule_before->time_in_to > $employee_schedule_before->time_out_to)
                                                                         {
-                                                                            $work = ($schedule_out-$schedule_in)/3600;
-                                                                            $work = $work-1;
-                                                                        }
-                                                                    }
-                                                                    else 
-                                                                    {
-                                                                        if ($employee_schedule_before->time_in_to != null)
-                                                                        {
-                                                                            // if consultant 0hrs in legal holiday
-                                                                            if($emp->level == 5)
+                                                                            $schedule_in = strtotime($date_r." ".$employee_schedule_before->time_in_to);
+                                                                            $schedule_out = strtotime($date_r." ".$employee_schedule_before->time_out_to)+86400;
+                                                                            // dd($schedule_in, $schedule_out);
+                                                                            if ($employee_schedule_before->time_in_to != null)
                                                                             {
-                                                                                $work=0;
-                                                                            }
-                                                                            else 
-                                                                            {
-                                                                                $work = (strtotime($employee_schedule_before->time_out_to)-strtotime($employee_schedule_before->time_in_to))/3600;
+                                                                                $work = ($schedule_out-$schedule_in)/3600;
                                                                                 $work = $work-1;
+                                                                            }
+                                                                        }
+                                                                        else 
+                                                                        {
+                                                                            if ($employee_schedule_before->time_in_to != null)
+                                                                            {
+                                                                                // if consultant 0hrs in legal holiday
+                                                                                if($emp->level == 5)
+                                                                                {
+                                                                                    $work=0;
+                                                                                }
+                                                                                else 
+                                                                                {
+                                                                                    $work = (strtotime($employee_schedule_before->time_out_to)-strtotime($employee_schedule_before->time_in_to))/3600;
+                                                                                    $work = $work-1;
+                                                                                }
                                                                             }
                                                                         }
                                                                     }
