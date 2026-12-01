@@ -1123,6 +1123,8 @@
                                         $lh_ot_ge=0;
                                         $lh_ot_nd=0;
                                         $lh_ot_nd_ge=0;
+                                        $rst_sh_ot = 0;
+                                        $rst_sh_ot_ge = 0;
                                         # add lh_ot_use global variable
                                         $lh_ot_use = 0;
                                         if($check_if_holiday)
@@ -1139,14 +1141,29 @@
                                             // }
                                             if ($check_if_holiday == "Special Holiday")
                                             {
-                                                $sh_ot = 8;
-                                                if ($approved_overtime_hrs <= 8)
-                                                {
-                                                    $sh_ot = $approved_overtime_hrs;
-                                                }
-                                                else 
-                                                {
-                                                    $sh_ot_ge = $approved_overtime_hrs-8;   
+                                                if ($rest == "RESTDAY") 
+                                                            {
+                                                                $rst_sh_ot=8;
+                                                                if($approved_overtime_hrs <= 8)
+                                                                {
+                                                                    $rst_sh_ot = $approved_overtime_hrs;
+                                                                }
+                                                                else
+                                                                {
+                                                                    $rst_sh_ot_ge = $approved_overtime_hrs-8;
+                                                                }
+
+                                                            }
+                                                else{
+                                                    $sh_ot = 8;
+                                                    if ($approved_overtime_hrs <= 8)
+                                                    {
+                                                        $sh_ot = $approved_overtime_hrs;
+                                                    }
+                                                    else 
+                                                    {
+                                                        $sh_ot_ge = $approved_overtime_hrs-8;   
+                                                    }
                                                 }
                                                 $sh_nd =  night_difference_per_company(date('Y-m-d H:i',strtotime($time_start)),date('Y-m-d H:i',strtotime($time_end)));
                                                 if($sh_nd >=4.5 )
@@ -1274,8 +1291,10 @@
                                     <td><input type="hidden" name="employees[{{ $emp->employee_code }}][{{$date_r}}][rst_lh_ot_over_eight]" value="0.00">0.00</td> {{-- RST LH OT > 8 --}}
                                     <td><input type="hidden" name="employees[{{ $emp->employee_code }}][{{$date_r}}][rst_lh_nd]" value="0.00">0.00</td> {{-- RST LH ND --}}
                                     <td><input type="hidden" name="employees[{{ $emp->employee_code }}][{{$date_r}}][rst_lh_nd_gt_8]" value="0.00">0.00</td> {{-- RST LH ND > 8 --}}
-                                    <td><input type="hidden" name="employees[{{ $emp->employee_code }}][{{$date_r}}][rst_sh_ot]" value="0.00">0.00</td> {{-- RST SH OT --}}
-                                    <td><input type="hidden" name="employees[{{ $emp->employee_code }}][{{$date_r}}][rst_sh_ot_gt_8]" value="0.00">0.00</td> {{-- RST SH OT > 8 --}}
+                                    {{-- <td><input type="hidden" name="employees[{{ $emp->employee_code }}][{{$date_r}}][rst_sh_ot]" value="0.00">0.00</td> --}}
+                                    <td @if($rst_sh_ot>0) class="bg-warning"@endif><input type="hidden" name="employees[{{ $emp->employee_code }}][{{$date_r}}][rst_sh_ot]" value="{{ $rst_sh_ot }}">{{ number_format($rst_sh_ot,2) }}</td> {{-- RST SH OT --}}
+                                    {{-- <td><input type="hidden" name="employees[{{ $emp->employee_code }}][{{$date_r}}][rst_sh_ot_gt_8]" value="0.00">0.00</td>  --}}
+                                    <td @if($rst_sh_ot_ge >0) class="bg-warning" @endif><input type="hidden" name="employees[{{ $emp->employee_code }}][{{$date_r}}][rst_sh_ot_gt_8]" value="{{ $rst_sh_ot_ge }}">{{ number_format($rst_sh_ot_ge,2) }}</td> {{-- RST SH OT > 8 --}}
                                     <td><input type="hidden" name="employees[{{ $emp->employee_code }}][{{$date_r}}][rst_sh_nd]" value="0.00">0.00</td> {{--RST SH ND--}}
                                     <td><input type="hidden" name="employees[{{ $emp->employee_code }}][{{$date_r}}][rst_sh_nd_over_eight]" value="0.00">0.00</td> {{-- RST SH ND > 8 --}}
                                     <td><input type="hidden" name="employees[{{ $emp->employee_code }}][{{$date_r}}][remarks]" value="{{$if_leave}} {{$if_has_ob ? 'OB' : ''}}">
