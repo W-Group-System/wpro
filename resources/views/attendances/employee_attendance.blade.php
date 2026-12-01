@@ -1213,10 +1213,12 @@
                                                     else 
                                                     {
                                                         $lh_ot_nd_ge = 0;
-                                                        $lh_ot_nd_ge =night_difference_per_company(date('Y-m-d H:i',$schedule_in),$time_end)-$lh_ot_use;
-                                                        if($lh_ot_nd_ge < 1)
-                                                        {
-                                                            $lh_ot_nd_ge = 0;
+                                                        if ($check_if_holiday != 'Special Holiday') {
+                                                            $lh_ot_nd_ge =night_difference_per_company(date('Y-m-d H:i',$schedule_in),$time_end)-$lh_ot_use;
+                                                            if($lh_ot_nd_ge < 1)
+                                                            {
+                                                                $lh_ot_nd_ge = 0;
+                                                            }
                                                         }
                                                     }
                                                 }
@@ -1264,7 +1266,8 @@
                                     <td @if($lh_ot_nd>0) class='bg-warning'@endif><input type="hidden" name="employees[{{ $emp->employee_code }}][{{$date_r}}][lh_nd]" value="{{ $lh_ot_nd }}">{{ number_format($lh_ot_nd,2) }}</td> {{-- LH ND --}}
                                     <td @if($lh_ot_nd_ge>0) class='bg-warning'@endif><input type="hidden" name="employees[{{ $emp->employee_code }}][{{$date_r}}][lh_nd_over_eight]" value="{{ $lh_ot_nd_ge }}">{{ number_format($lh_ot_nd_ge,2) }}</td> {{-- LH ND > 8 --}}
                                     <td @if($sh_ot>0) class='bg-warning'@endif><input type="hidden" name="employees[{{ $emp->employee_code }}][{{$date_r}}][sh_ot]" value="0.00">{{ number_format($sh_ot,2) }}</td> {{-- SH OT --}}
-                                    <td><input type="hidden" name="employees[{{ $emp->employee_code }}][{{$date_r}}][sh_ot_over_eight]" value="0.00">0.00</td> {{-- SH OT > 8 --}}
+                                    <td @if($sh_ot_ge>0) class='bg-warning'@endif><input type="hidden" name="employees[{{ $emp->employee_code }}][{{$date_r}}][sh_ot_over_eight]" value="0.00">{{ number_format($sh_ot_ge,2) }}</td> {{-- SH OT > 8--}}
+                                    {{-- <td><input type="hidden" name="employees[{{ $emp->employee_code }}][{{$date_r}}][sh_ot_over_eight]" value="0.00">0.00</td>  --}}
                                     <td @if($sh_nd>0) class='bg-warning'@endif><input type="hidden" name="employees[{{ $emp->employee_code }}][{{$date_r}}][sh_nd]" value="0.00">{{ number_format($sh_nd,2) }}</td> {{-- SH ND --}}
                                     <td><input type="hidden" name="employees[{{ $emp->employee_code }}][{{$date_r}}][sh_nd_over_eight]" value="0.00">0.00</td> {{-- SH ND > 8 --}}
                                     <td><input type="hidden" name="employees[{{ $emp->employee_code }}][{{$date_r}}][rst_lh_ot]" value="0.00">0.00</td> {{-- RST LH OT --}}
