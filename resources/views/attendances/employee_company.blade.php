@@ -1398,7 +1398,7 @@
                                                         strtotime($date_r . ' -1 day')
                                                     );
 
-                                                    for ($i = 1; $i <= 7; $i++) {
+                                                    for ($i = 1; $i <= 14; $i++) {
 
                                                         $previous_date = date(
                                                             'Y-m-d',
