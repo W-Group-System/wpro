@@ -59,7 +59,7 @@
                         </div>
                         <div class="col-md-6" id="addLeave" hidden>
                             Add Leave Balance
-                            <input type="number" step=".01" name="earned_per_month" class="form-control" >
+                            <input type="number" step=".001" name="earned_per_month" class="form-control" >
                         </div>
                     </div>
                 </div>
