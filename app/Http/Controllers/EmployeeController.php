@@ -1887,7 +1887,7 @@ class EmployeeController extends Controller
         $location = isset($request->location) ? $request->location : "";
 
         $from_date = $request->from;
-        $date_from = date('Y-m-d', strtotime('-1 day', strtotime($from_date)));
+        $date_from = date('Y-m-d', strtotime('-7 days', strtotime($from_date)));
         $to_date = $request->to;
         $date_range =  [];
         $schedules = [];
