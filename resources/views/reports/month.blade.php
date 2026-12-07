@@ -119,7 +119,7 @@
 													<td>{{ number_format($row['monthly_amounts'][$i] ?? 0, 2) }}</td>
 												@endfor
 												<td>{{ number_format($row['annual_payroll'], 2) }}</td>
-												<td>{{ number_format(0, 2) }}</td>
+												<td>{{ number_format($row['salary_diff'] ?? 0, 2) }}</td>
 												<td>{{ number_format(0, 2) }}</td>
 												<td class="{{ $releaseClass }}">{{ number_format($row['release_amount'], 2) }}</td>
 												<td class="{{ $releaseClass }}">{{ number_format($row['release_amount'], 2) }}</td>
@@ -263,58 +263,58 @@
                                             @endif
                                         @endfor
                                         @php
-                                            if($employee->employee_code == "A3131019")
-                                            {
-                                                $salary_diff = 2848;
-                                            }
-                                            if($employee->employee_code == "A3167723")
-                                            {
-                                                $salary_diff = 26460.00;
-                                            }
-                                            if($employee->employee_code == "A3144920")
-                                            {
-                                                $salary_diff = 1290.08;
-                                            }
-                                            if($employee->employee_code == "A3150121")
-                                            {
-                                                $salary_diff =13080;
-                                            }
-                                            if($employee->employee_code == "A3167723")
-                                            {
-                                                $salary_diff =26460;
-                                            }
-                                            if($employee->employee_code == "A393916")
-                                            {
-                                                $salary_diff =38850;
-                                            }
-                                            if($employee->employee_code == "A3176524")
-                                            {
-                                                $for_release  =9914.41;
-                                            }
-                                            if($employee->employee_code == "A3131019")
-                                            {
-                                                $salary_diff = 0.00;
-                                            }
-                                            if($employee->employee_code == "A3167723")
-                                            {
-                                                $salary_diff = 0.00;
-                                            }
-                                            if($employee->employee_code == "A3144920")
-                                            {
-                                                $salary_diff = 0.00;
-                                            }
-                                            if($employee->employee_code == "A3150121")
-                                            {
-                                                $salary_diff = 26605.60;
-                                            }
-                                            if($employee->employee_code == "A3138520")
-                                            {
-                                                $salary_diff = 34468.00;
-                                            }
-                                            if($employee->employee_code == "A319809")
-                                            {
-                                                $salary_diff = 332500.00;
-                                            }
+                                            // if($employee->employee_code == "A3131019")
+                                            // {
+                                            //     $salary_diff = 2848;
+                                            // }
+                                            // if($employee->employee_code == "A3167723")
+                                            // {
+                                            //     $salary_diff = 26460.00;
+                                            // }
+                                            // if($employee->employee_code == "A3144920")
+                                            // {
+                                            //     $salary_diff = 1290.08;
+                                            // }
+                                            // if($employee->employee_code == "A3150121")
+                                            // {
+                                            //     $salary_diff =13080;
+                                            // }
+                                            // if($employee->employee_code == "A3167723")
+                                            // {
+                                            //     $salary_diff =26460;
+                                            // }
+                                            // if($employee->employee_code == "A393916")
+                                            // {
+                                            //     $salary_diff =38850;
+                                            // }
+                                            // if($employee->employee_code == "A3176524")
+                                            // {
+                                            //     $for_release  =9914.41;
+                                            // }
+                                            // if($employee->employee_code == "A3131019")
+                                            // {
+                                            //     $salary_diff = 0.00;
+                                            // }
+                                            // if($employee->employee_code == "A3167723")
+                                            // {
+                                            //     $salary_diff = 0.00;
+                                            // }
+                                            // if($employee->employee_code == "A3144920")
+                                            // {
+                                            //     $salary_diff = 0.00;
+                                            // }
+                                            // if($employee->employee_code == "A3150121")
+                                            // {
+                                            //     $salary_diff = 26605.60;
+                                            // }
+                                            // if($employee->employee_code == "A3138520")
+                                            // {
+                                            //     $salary_diff = 34468.00;
+                                            // }
+                                            // if($employee->employee_code == "A319809")
+                                            // {
+                                            //     $salary_diff = 332500.00;
+                                            // }
                                             $tax = 0;
                                             // $pay_reg_id = ($employee->get_payreg())->pluck('id')->toArray();
                                             // dd($pay_reg_id);

@@ -327,9 +327,21 @@ class ThirteenthMonthController extends Controller
                 $annualPayroll += $amount;
             }
 
-            $annualThirteenth = $annualPayroll / 12;
+            // $annualThirteenth = $annualPayroll / 12;
+            // $firstReleased = $firstReleasedByEmployee[$employee->employee_code] ?? 0;
+
+            $salaryDiff = $this->getThirteenthMonthSalaryDifferential(
+                $employee->employee_code,
+                $year
+            );
+
+            $adjustedAnnualPayroll = $annualPayroll + $salaryDiff;
+
+            $annualThirteenth = $adjustedAnnualPayroll / 12;
+
             $firstReleased = $firstReleasedByEmployee[$employee->employee_code] ?? 0;
 
+            $releaseAmount = $annualThirteenth - $firstReleased;
             return [
                 'company' => optional($employee->company)->company_code,
                 'employee_code' => $employee->employee_code,
@@ -343,9 +355,12 @@ class ThirteenthMonthController extends Controller
                 'subliq_amount' => $subliqAmount,
                 'monthly_amounts' => $monthlyAmounts,
                 'annual_payroll' => $annualPayroll,
+                'salary_diff' => $salaryDiff,
+                'adjusted_annual_payroll' => $adjustedAnnualPayroll,
                 'annual_thirteenth' => $annualThirteenth,
                 'first_released' => $firstReleased,
-                'release_amount' => $annualThirteenth - $firstReleased,
+                // 'release_amount' => $annualThirteenth - $firstReleased,
+                'release_amount' => $releaseAmount,
             ];
         });
     }
@@ -408,5 +423,15 @@ class ThirteenthMonthController extends Controller
         }
 
         return $released;
+    }
+    private function getThirteenthMonthSalaryDifferential($employeeCode, $year)
+    {
+        $differentials = [
+            '2026' => [
+                'A3131019' => 31934.05 ,
+            ],
+        ];
+
+        return (float) ($differentials[$year][$employeeCode] ?? 0);
     }
 }
