@@ -345,8 +345,13 @@ class ThirteenthMonthController extends Controller
             $annualThirteenth = $adjustedAnnualPayroll / 12;
 
             $firstReleased = $firstReleasedByEmployee[$employee->employee_code] ?? 0;
+            $advanceThirteenthMonth = $employee->get_payreg->sum(function($payreg) {
+                return $payreg->pay_instructions
+                    ->where('instruction_name', 'Advanced Thirteenth Month Pay')
+                    ->sum('amount');
+            });
 
-            $releaseAmount = $annualThirteenth - $firstReleased;
+            $releaseAmount = $annualThirteenth - $firstReleased - $advanceThirteenthMonth;
             return [
                 'company' => optional($employee->company)->company_code,
                 'employee_code' => $employee->employee_code,
@@ -366,6 +371,7 @@ class ThirteenthMonthController extends Controller
                 'first_released' => $firstReleased,
                 // 'release_amount' => $annualThirteenth - $firstReleased,
                 'release_amount' => $releaseAmount,
+                'advance_thirteenth_month' => $advanceThirteenthMonth,
             ];
         });
     }
