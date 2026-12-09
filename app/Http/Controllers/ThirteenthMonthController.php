@@ -429,6 +429,7 @@ class ThirteenthMonthController extends Controller
         $differentials = [
             '2026' => [
                 'A3131019' => 31934.05 ,
+                'A3186925' => 31500 ,
             ],
         ];
 
