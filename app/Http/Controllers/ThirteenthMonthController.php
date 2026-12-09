@@ -256,6 +256,10 @@ class ThirteenthMonthController extends Controller
 
     private function buildThirteenthMonthRows($employees, $salaryAdjustments, $payInstructions, $year, $company, $half)
     {
+        $noDecemberEmployees = [
+            'A2111925',
+            'A3189625',
+        ];
         $salaryAdjustmentsByPayreg = $salaryAdjustments->groupBy('pay_reg_id')->map(function($items) {
             return $items->sum('amount');
         });
@@ -264,7 +268,7 @@ class ThirteenthMonthController extends Controller
         });
         $firstReleasedByEmployee = $half == '1st' ? [] : $this->firstReleasedThirteenthMonthMap($employees, $year);
 
-        return $employees->sortBy('last_name')->values()->map(function($employee) use ($salaryAdjustmentsByPayreg, $payInstructionsByPayreg, $firstReleasedByEmployee, $year, $company, $half) {
+        return $employees->sortBy('last_name')->values()->map(function($employee) use ($salaryAdjustmentsByPayreg, $payInstructionsByPayreg, $firstReleasedByEmployee, $year, $company, $half, $noDecemberEmployees) {
             $monthlyAmounts = [];
             $annualPayroll = 0;
             $salary = $employee->salary;
@@ -324,8 +328,15 @@ class ThirteenthMonthController extends Controller
                 // if ($i == 12 && $company != 10 && $monthlySalary > 0) {
                 //     $amount = $monthlySalary;
                 // }
-                if ($i == 12 && $monthlySalary > 0) {
-                    $amount = $monthlySalary;
+                // if ($i == 12 && $monthlySalary > 0) {
+                //     $amount = $monthlySalary;
+                // }
+                if ($i == 12) {
+                    if (in_array($employee->employee_code, $noDecemberEmployees)) {
+                        $amount = 0;
+                    } elseif ($monthlySalary > 0) {
+                        $amount = $monthlySalary;
+                    }
                 }
 
                 $monthlyAmounts[$i] = $amount;
