@@ -244,9 +244,9 @@ class ThirteenthMonthController extends Controller
             })
             ->where('original_date_hired','<=',date('Y-11-30', strtotime("$year-01-01")))
             ->where('company_id', $company)
-            ->when($company == 10, function($query) {
-                $query->where('classification', '!=', 1);
-            })
+            // ->when($company == 10, function($query) {
+            //     $query->where('classification', '!=', 1);
+            // })
             ->when($half == '1st', function($query) {
                 $query->whereIn('classification', [2, 7]);
             })
