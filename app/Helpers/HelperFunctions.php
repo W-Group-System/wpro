@@ -2249,3 +2249,27 @@ function employeePendingObs($obs=array(),$date)
 
     return $status;
 }
+
+function getApprovedOTDetails($employee_ots = array(), $check_date)
+{
+    $approved_ot = [];
+
+    if (count($employee_ots) > 0) {
+        foreach ($employee_ots as $item) {
+
+            if (
+                date('Y-m-d', strtotime($item['ot_date'])) == date('Y-m-d', strtotime($check_date))
+                && $item['status'] == 'Approved'
+            ) {
+                $approved_ot[] = [
+                    'start_time' => $item['start_time'],
+                    'end_time'   => $item['end_time'],
+                    'break_hrs'  => (float) $item['break_hrs'],
+                    'approved_hrs' => (float) $item['ot_approved_hrs']
+                ];
+            }
+        }
+    }
+
+    return $approved_ot;
+}
