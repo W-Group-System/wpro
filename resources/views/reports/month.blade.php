@@ -91,6 +91,7 @@
                                         @endfor
                                         <th>Total</th>
                                         <th>Salary Diff</th>
+                                        <th>Advance 13th Month</th>
                                         <th>Withholding Tax</th>
                                         <th>Thirteenth Month Pay Nontaxable</th>
                                         <th>Non Taxable Benefits Total</th>
@@ -120,6 +121,7 @@
 												@endfor
 												<td>{{ number_format($row['annual_payroll'], 2) }}</td>
 												<td>{{ number_format($row['salary_diff'] ?? 0, 2) }}</td>
+                                                <td>{{ number_format($row['advance_thirteenth_month'] ?? 0, 2) }}</td>
 												<td>{{ number_format(0, 2) }}</td>
 												<td class="{{ $releaseClass }}">{{ number_format($row['release_amount'], 2) }}</td>
 												<td class="{{ $releaseClass }}">{{ number_format($row['release_amount'], 2) }}</td>
