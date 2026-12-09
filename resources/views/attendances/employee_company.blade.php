@@ -1300,40 +1300,99 @@
                                                             
                                                         // }
                                                         ## fix restday nd and nd over 8
+                                                        // if (($time_start) && ($time_end) && ($approved_overtime_hrs > 0))
+                                                        // {
+                                                        //     $work_rest = round(
+                                                        //         (strtotime($time_end) - strtotime($time_start)) / 3600,
+                                                        //         2
+                                                        //     );
+
+                                                        //     $restnd = night_difference_per_company($time_start, $time_end);
+                                                        //     $restnd_ge = 0;
+
+                                                        //     if ($work_rest > 9)
+                                                        //     {
+                                                        //         $cutoff = date(
+                                                        //             "Y-m-d H:i:s",
+                                                        //             strtotime('+8 hours', strtotime($time_start))
+                                                        //         );
+
+                                                        //         $total_restnd = $restnd;
+
+                                                        //         // ND before completing 8 hours
+                                                        //         $restnd = round(
+                                                        //             night_difference_per_company($time_start, $cutoff), 2
+                                                        //         );
+
+                                                        //         // ND after completing 8 hours
+                                                        //         $restnd_ge = round(
+                                                        //             $total_restnd - $restnd, 2
+                                                        //         );
+
+                                                        //         if ($restnd < 0) {
+                                                        //             $restnd = 0;
+                                                        //         }
+
+                                                        //         if ($restnd_ge < 0) {
+                                                        //             $restnd_ge = 0;
+                                                        //         }
+                                                        //     }
+                                                        // }
+                                                        ## fix restday nd and nd over 8 to use approved ot time in and time out
                                                         if (($time_start) && ($time_end) && ($approved_overtime_hrs > 0))
                                                         {
-                                                            $work_rest = round(
-                                                                (strtotime($time_end) - strtotime($time_start)) / 3600,
-                                                                2
+                                                            $approved_ot_details = getApprovedOTDetails(
+                                                                $emp->approved_ots,
+                                                                $date_r
                                                             );
 
-                                                            $restnd = night_difference_per_company($time_start, $time_end);
+                                                            $restnd = 0;
                                                             $restnd_ge = 0;
 
-                                                            if ($work_rest > 9)
-                                                            {
-                                                                $cutoff = date(
-                                                                    "Y-m-d H:i:s",
-                                                                    strtotime('+8 hours', strtotime($time_start))
+                                                            foreach ($approved_ot_details as $ot) {
+
+                                                                $ot_start = $ot['start_time'];
+                                                                $ot_end = $ot['end_time'];
+                                                                $total_hours = round(
+                                                                    (strtotime($ot_end) - strtotime($ot_start)) / 3600,
+                                                                    2
                                                                 );
 
-                                                                $total_restnd = $restnd;
+                                                                $break_hrs = $total_hours > 8
+                                                                    ? 1
+                                                                : (float) ($ot['break_hrs'] ?? 0);
 
-                                                                // ND before completing 8 hours
-                                                                $restnd = round(
-                                                                    night_difference_per_company($time_start, $cutoff), 2
-                                                                );
+                                                                $work_rest = round(
+                                                                    (strtotime($ot_end) - strtotime($ot_start)) / 3600,
+                                                                    2
+                                                                ) - $break_hrs;
 
-                                                                // ND after completing 8 hours
-                                                                $restnd_ge = round(
-                                                                    $total_restnd - $restnd, 2
-                                                                );
+                                                                $total_restnd = night_difference_per_company($ot_start, $ot_end);
 
-                                                                if ($restnd < 0) {
-                                                                    $restnd = 0;
+                                                                if ($work_rest > 8)
+                                                                {
+                                                                    $cutoff = date(
+                                                                        "Y-m-d H:i:s",
+                                                                        strtotime('+' . (8 + $break_hrs) . ' hours', strtotime($ot_start))
+                                                                    );
+
+                                                                    // ND before completing 8 working hours
+                                                                    $restnd = round(
+                                                                        night_difference_per_company($ot_start, $cutoff) - $break_hrs,
+                                                                        2
+                                                                    );
+
+                                                                    // ND after completing 8 working hours
+                                                                    $restnd_ge = round(
+                                                                        $total_restnd - $restnd - $break_hrs,
+                                                                        2
+                                                                    );
+
+                                                                    $restnd = max(0, $restnd);
+                                                                    $restnd_ge = max(0, $restnd_ge);
                                                                 }
-
-                                                                if ($restnd_ge < 0) {
+                                                                else {
+                                                                    $restnd = round($total_restnd - $break_hrs, 2);
                                                                     $restnd_ge = 0;
                                                                 }
                                                             }
