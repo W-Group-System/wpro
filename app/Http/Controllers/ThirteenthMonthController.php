@@ -228,7 +228,7 @@ class ThirteenthMonthController extends Controller
     private function thirteenthMonthEmployees($company, $year, $half)
     {
         $dateFrom = $company == 10
-            ? date('Y-12-01', strtotime("$year-01-01 -1 month"))
+            ? date('Y-01-01', strtotime("$year-01-01"))
             : date('Y-01-01', strtotime("$year-01-01"));
         $dateTo = date('Y-12-t', strtotime("$year-12-01"));
 
@@ -299,8 +299,10 @@ class ThirteenthMonthController extends Controller
 
             for ($i = 1; $i <= 12; $i++) {
                 if ($company == 10) {
-                    $monthStart = date('Y-m-01', strtotime($year . '-' . $i . '-01 -1 month'));
-                    $monthEnd = date('Y-m-t', strtotime($year . '-' . $i . '-01 -1 month'));
+                    // $monthStart = date('Y-m-01', strtotime($year . '-' . $i . '-01 -1 month'));
+                    // $monthEnd = date('Y-m-t', strtotime($year . '-' . $i . '-01 -1 month'));
+                    $monthStart = date('Y-m-01', strtotime($year . '-' . $i . '-01'));
+                    $monthEnd = date('Y-m-t', strtotime($year . '-' . $i . '-01'));
                 } else {
                     $monthStart = date('Y-m-01', strtotime($year . '-' . $i . '-01'));
                     $monthEnd = date('Y-m-t', strtotime($year . '-' . $i . '-01'));
@@ -319,7 +321,10 @@ class ThirteenthMonthController extends Controller
                         + (float) ($payInstructionsByPayreg[$payreg->id] ?? 0);
                 });
 
-                if ($i == 12 && $company != 10 && $monthlySalary > 0) {
+                // if ($i == 12 && $company != 10 && $monthlySalary > 0) {
+                //     $amount = $monthlySalary;
+                // }
+                if ($i == 12 && $monthlySalary > 0) {
                     $amount = $monthlySalary;
                 }
 
