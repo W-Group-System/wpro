@@ -168,8 +168,8 @@ class UploadController extends Controller
                                 $employeeOt = new EmployeeOvertime;
                                 $employeeOt->user_id = $uid;
                                 $employeeOt->ot_date =  date('Y-m-d', strtotime($row[3]));
-                                $employeeOt->start_time = date('Y-m-d h:i:s', strtotime($row[3]));
-                                $employeeOt->end_time = date('Y-m-d h:i:s', strtotime($row[4]));
+                                $employeeOt->start_time = date('Y-m-d H:i:s', strtotime($row[3]));
+                                $employeeOt->end_time = date('Y-m-d H:i:s', strtotime($row[4]));
                                 $employeeOt->approved_date = date('Y-m-d h:i:s', strtotime($row[7]));
                                 $employeeOt->status = $row[10];
                                 $employeeOt->ot_approved_hrs = $row[5];
@@ -178,8 +178,8 @@ class UploadController extends Controller
                                 $employeeOt->remarks = $row[9];
                                 $employeeOt->save();
                             } else {
-                                $employeeOt->start_time = date('Y-m-d h:i:s', strtotime($row[3]));
-                                $employeeOt->end_time = date('Y-m-d h:i:s', strtotime($row[4]));
+                                $employeeOt->start_time = date('Y-m-d H:i:s', strtotime($row[3]));
+                                $employeeOt->end_time = date('Y-m-d H:i:s', strtotime($row[4]));
                                 $employeeOt->approved_date = date('Y-m-d h:i:s', strtotime($row[7]));
                                 $employeeOt->status = $row[10];
                                 $employeeOt->ot_approved_hrs = $row[5];
