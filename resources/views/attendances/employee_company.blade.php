@@ -1954,7 +1954,9 @@
                                                     $abs = 0;
                                                     // $work = $schedule_hours;
                                                     // Validation for Special Hoiliday and Non Monthly
-                                                    if (
+                                                    if ($emp->level == 5) {
+                                                        $work = 0;
+                                                    } elseif (
                                                         $check_if_holiday == "Special Holiday" &&
                                                         $emp->work_description == "Non-Monthly" &&
                                                         $rest != "RESTDAY" &&
