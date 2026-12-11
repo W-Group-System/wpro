@@ -1392,7 +1392,7 @@
                                                                     $restnd_ge = max(0, $restnd_ge);
                                                                 }
                                                                 else {
-                                                                    $restnd = round($total_restnd - $break_hrs, 2);
+                                                                    $restnd = max(0, round($total_restnd - $break_hrs, 2));
                                                                     $restnd_ge = 0;
                                                                 }
                                                             }
