@@ -1965,13 +1965,14 @@
                                                         $work = 0;
                                                         $abs = 1;
                                                     } else {
-                                                        if ($schedule_hours > 8) 
-                                                            {
-                                                                $work = $schedule_hours-1;
-                                                            }
-                                                        else{
-                                                            $work = $schedule_hours;
-                                                        }
+                                                        // if ($schedule_hours > 8) 
+                                                        //     {
+                                                        //         $work = $schedule_hours-1;
+                                                        //     }
+                                                        // else{
+                                                        //     $work = $schedule_hours;
+                                                        // }
+                                                        $work = $schedule_hours;
                                                     }
                                                 }
                                                 // End
