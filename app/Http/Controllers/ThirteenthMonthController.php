@@ -140,6 +140,9 @@ class ThirteenthMonthController extends Controller
             if ($row['release_amount'] == 0) {
                 continue;
             }
+            $withholdingTax = $row['withholding_tax'] ?? 0;
+            $grossRelease = $row['release_amount'];
+            $netRelease = $row['net_release_amount'] ?? $grossRelease;
 
             ThirteenthMonthPosting::updateOrCreate(
                 [
@@ -156,7 +159,10 @@ class ThirteenthMonthController extends Controller
                     'subliq_amount' => $row['subliq_amount'],
                     'annual_thirteenth_month' => $row['annual_thirteenth'],
                     'first_half_released' => $row['first_released'],
-                    'release_amount' => $row['release_amount'],
+                    // 'release_amount' => $row['release_amount'],
+                    'withholding_tax' => $withholdingTax,
+                    'gross_release_amount' => $grossRelease,
+                    'release_amount' => $netRelease,
                     'posted_by' => auth()->user()->id,
                 ]
             );
@@ -260,6 +266,13 @@ class ThirteenthMonthController extends Controller
             'A2111925',
             'A3189625',
         ];
+        $withholdingTaxEmployees = [
+            'A2114926',
+            'A287819',
+            'A188323',
+            'A180518',
+            'A178517',
+        ];
         $salaryAdjustmentsByPayreg = $salaryAdjustments->groupBy('pay_reg_id')->map(function($items) {
             return $items->sum('amount');
         });
@@ -268,7 +281,7 @@ class ThirteenthMonthController extends Controller
         });
         $firstReleasedByEmployee = $half == '1st' ? [] : $this->firstReleasedThirteenthMonthMap($employees, $year);
 
-        return $employees->sortBy('last_name')->values()->map(function($employee) use ($salaryAdjustmentsByPayreg, $payInstructionsByPayreg, $firstReleasedByEmployee, $year, $company, $half, $noDecemberEmployees) {
+        return $employees->sortBy('last_name')->values()->map(function($employee) use ($salaryAdjustmentsByPayreg, $payInstructionsByPayreg, $firstReleasedByEmployee, $year, $company, $half, $noDecemberEmployees, $withholdingTaxEmployees) {
             $monthlyAmounts = [];
             $annualPayroll = 0;
             $salary = $employee->salary;
@@ -363,6 +376,13 @@ class ThirteenthMonthController extends Controller
             });
 
             $releaseAmount = $annualThirteenth - $firstReleased - $advanceThirteenthMonth;
+            $withholdingTax = 0;
+
+            if (in_array($employee->employee_code, $withholdingTaxEmployees)) {
+                $withholdingTax = $annualThirteenth * 0.05;
+            }
+
+            $netReleaseAmount = $releaseAmount - $withholdingTax;
             return [
                 'company' => optional($employee->company)->company_code,
                 'employee_code' => $employee->employee_code,
@@ -383,6 +403,8 @@ class ThirteenthMonthController extends Controller
                 // 'release_amount' => $annualThirteenth - $firstReleased,
                 'release_amount' => $releaseAmount,
                 'advance_thirteenth_month' => $advanceThirteenthMonth,
+                'withholding_tax' => $withholdingTax,
+                'net_release_amount' => $netReleaseAmount,
             ];
         });
     }

@@ -122,12 +122,13 @@
 												<td>{{ number_format($row['annual_payroll'], 2) }}</td>
 												<td>{{ number_format($row['salary_diff'] ?? 0, 2) }}</td>
                                                 <td>{{ number_format($row['advance_thirteenth_month'] ?? 0, 2) }}</td>
-												<td>{{ number_format(0, 2) }}</td>
+                                                <td>{{ number_format($row['withholding_tax'] ?? 0, 2) }}</td>
 												<td class="{{ $releaseClass }}">{{ number_format($row['release_amount'], 2) }}</td>
 												<td class="{{ $releaseClass }}">{{ number_format($row['release_amount'], 2) }}</td>
 												<td class="{{ $releaseClass }}">{{ number_format($row['release_amount'], 2) }}</td>
 												<td>{{ number_format($row['first_released'], 2) }}</td>
-												<td class="{{ $releaseClass }}">{{ number_format($row['release_amount'], 2) }}</td>
+												{{-- <td class="{{ $releaseClass }}">{{ number_format($row['release_amount'], 2) }}</td> --}}
+                                                <td class="{{ $releaseClass }}">{{ number_format($row['net_release_amount'] ?? $row['release_amount'], 2) }}</td>
 											</tr>
 										@endforeach
 									@else
