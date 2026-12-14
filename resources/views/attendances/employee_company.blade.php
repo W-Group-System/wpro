@@ -876,6 +876,7 @@
                                                 $schedule_time_out = null;
                                                 $schedule_time_in_final = null;
                                                 $time_in_data_date  = null;
+                                                $time_in_data_full   = null;
                                                 if($time_start && $time_end && $employee_schedule)
                                                 {
                                                     $time_in_data_full =  date('Y-m-d H:i:s',strtotime($time_start));
