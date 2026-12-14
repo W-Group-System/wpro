@@ -1358,7 +1358,7 @@
                                                                     2
                                                                 );
                                                                 $hiredBeforeSept2020 = $emp->company_id == 10 &&
-                                                                strtotime($emp->date_hired) < strtotime('2020-09-01');
+                                                                strtotime($emp->obanana_date_hired) < strtotime('2020-09-01');
 
                                                                 // $break_hrs = $total_hours > 8
                                                                 //     ? 1
