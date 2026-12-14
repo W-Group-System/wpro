@@ -16,6 +16,7 @@ use App\EmployeeOb;
 use App\EmployeeLeaveCredit;
 use App\EmployeeLeaveList;
 use App\SlBank;
+use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use RealRashid\SweetAlert\Facades\Alert;
@@ -623,7 +624,11 @@ class EmployeeLeaveController extends Controller
         ]);
 
         $file = $request->file('leave_file');
-        $fileName = time().'_'.$file->getClientOriginalName();
+        //Remove special characters and spaces from the original file name
+        $baseName = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
+        $extension = $file->getClientOriginalExtension();
+        $safeName = Str::slug($baseName) ?: 'attachment';
+        $fileName = time().'_'.$safeName.'.'.$extension;
         // $filePath = $file->storeAs('leaves', $fileName, 'public');
         $file->move(public_path('storage/leaves'),$fileName);
 
