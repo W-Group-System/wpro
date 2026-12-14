@@ -1517,22 +1517,68 @@
                                                             $previous_date,
                                                             $previous_schedule
                                                         );
+                                                        $previous_leave_with_pay = (
+                                                            $previous_leave &&
+                                                            !str_contains($previous_leave, 'Without')
+                                                        );
 
                                                         // Holiday is paid if the last scheduled
                                                         // working day was worked, approved OB,
                                                         // or approved leave with pay.
-                                                        if ($emp->work_description != 'Non-Monthly') {
-                                                            if ($previous_attendance) {
+                                                        // if ($emp->work_description != 'Non-Monthly') {
+                                                        //     if ($previous_attendance) {
 
-                                                                $holiday_pay_qualified = true;
+                                                        //         $holiday_pay_qualified = true;
 
-                                                            } elseif ($previous_ob) {
+                                                        //     } elseif ($previous_ob) {
 
-                                                                $holiday_pay_qualified = true;
+                                                        //         $holiday_pay_qualified = true;
 
-                                                            } elseif ($previous_leave) {
+                                                        //     } elseif ($previous_leave) {
 
-                                                                $holiday_pay_qualified = true;
+                                                        //         $holiday_pay_qualified = true;
+                                                        //     }
+                                                        // }
+
+                                                        $is_nonmonthly_special =
+                                                            $check_if_holiday == 'Special Holiday' &&
+                                                            $emp->work_description == 'Non-Monthly';
+
+                                                        $attendance_on_holiday = $emp->attendances->first(function ($attendance) use ($date_r) {
+
+                                                            return !empty($attendance->time_in) &&
+                                                                date('Y-m-d', strtotime($attendance->time_in)) ==
+                                                                date('Y-m-d', strtotime($date_r));
+                                                        });
+                                                        if (in_array($check_if_holiday, ['Regular Holiday', 'Legal Holiday'])) {
+
+                                                            if ($emp->work_description == 'Non-Monthly') {
+                                                                if ($emp->level != 5 && $previous_attendance) {
+                                                                    $holiday_pay_qualified = true;
+                                                                }
+                                                            } else {
+                                                                if ($previous_attendance) {
+                                                                    $holiday_pay_qualified = true;
+                                                                } elseif ($previous_ob) {
+                                                                    $holiday_pay_qualified = true;
+                                                                } elseif ($previous_leave_with_pay) {
+                                                                    $holiday_pay_qualified = true;
+                                                                }
+                                                            }
+
+                                                        } elseif ($check_if_holiday == 'Special Holiday') {
+
+                                                            if ($emp->work_description == 'Non-Monthly') {
+
+                                                                $holiday_pay_qualified = (
+                                                                    $attendance_on_holiday !== null
+                                                                );
+
+                                                            } else {
+
+                                                                if ($previous_attendance || $previous_ob || $previous_leave_with_pay) {
+                                                                    $holiday_pay_qualified = true;
+                                                                }
                                                             }
                                                         }
                                                         
@@ -1561,8 +1607,16 @@
                                                         $previous_ob = ($emp->approved_obs)
                                                             ->where('applied_date', $previous_date)
                                                             ->first();
-                                                        if ($previous_ob) {
-                                                            $holiday_pay_qualified = true;
+                                                        // if ($previous_ob) {
+                                                        //     $holiday_pay_qualified = true;
+                                                        //     $holiday_pay_qualified_by_ob = true;
+                                                        //     break;
+                                                        // }
+                                                        if (
+                                                            $previous_ob &&
+                                                            !$is_nonmonthly_special
+                                                        ) {
+                                                            // $holiday_pay_qualified = true;
                                                             $holiday_pay_qualified_by_ob = true;
                                                             break;
                                                         }
@@ -1928,15 +1982,16 @@
                                                                         }
                                                                     }
                                                                 }
-                                                            } else 
-                                                            {
-                                                                # Regardless of level
-                                                                // if($emp->level == 5)
-                                                                //     {
-                                                                        $work=0;
-                                                                    // }
-
                                                             } 
+                                                            // else 
+                                                            // {
+                                                            //     # Regardless of level
+                                                            //     // if($emp->level == 5)
+                                                            //     //     {
+                                                            //             $work=0;
+                                                            //         // }
+
+                                                            // } 
                                                         }
                                                     }
 
@@ -1949,7 +2004,13 @@
                                                     $undertime_hrs = 0;
                                                 }
                                                 // Start set the holiday paid if OB is filed before holiday
-                                                if ($check_if_holiday && $holiday_pay_qualified_by_ob) {
+                                                // if ($check_if_holiday && $holiday_pay_qualified_by_ob) 
+                                                if (
+                                                    $check_if_holiday &&
+                                                    $holiday_pay_qualified_by_ob &&
+                                                    $holiday_pay_qualified == true &&
+                                                    !$is_nonmonthly_special
+                                                ) {
                                                     $holiday_pay_qualified = true;
                                                     $abs = 0;
                                                     // $work = $schedule_hours;
