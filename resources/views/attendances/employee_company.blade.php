@@ -1589,6 +1589,18 @@
                                                                 }
                                                             }
                                                         }
+
+                                                        if ($check_if_holiday == 'Special Holiday' &&
+                                                            $emp->work_description != 'Non-Monthly') {
+
+                                                            if ($holiday_pay_qualified) {
+                                                                $abs = 0;
+                                                                $work = $schedule_hours;
+                                                            } else {
+                                                                $abs = 0;
+                                                                $work = 0;
+                                                            }
+                                                        }
                                                         
 
                                                         // We found the previous scheduled working day,
