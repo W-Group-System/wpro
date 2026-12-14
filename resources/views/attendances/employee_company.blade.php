@@ -1357,10 +1357,18 @@
                                                                     (strtotime($ot_end) - strtotime($ot_start)) / 3600,
                                                                     2
                                                                 );
+                                                                $hiredBeforeSept2020 = $emp->company_id == 10 &&
+                                                                strtotime($emp->obanana_date_hired) < strtotime('2020-09-01');
 
-                                                                $break_hrs = $total_hours > 8
+                                                                // $break_hrs = $total_hours > 8
+                                                                //     ? 1
+                                                                // : (float) ($ot['break_hrs'] ?? 0);
+                                                                $break_hrs = $hiredBeforeSept2020
+                                                                ? 0
+                                                                : ($total_hours > 8
                                                                     ? 1
-                                                                : (float) ($ot['break_hrs'] ?? 0);
+                                                                    : (float) ($ot['break_hrs'] ?? 0)
+                                                                );
 
                                                                 $work_rest = round(
                                                                     (strtotime($ot_end) - strtotime($ot_start)) / 3600,
