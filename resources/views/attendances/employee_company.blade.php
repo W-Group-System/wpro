@@ -1602,7 +1602,7 @@
                                                                 $abs = 0;
                                                                 $work = $schedule_hours;
                                                             } else {
-                                                                $abs = 0;
+                                                                $abs = 1;
                                                                 $work = 0;
                                                             }
                                                         }
