@@ -249,7 +249,11 @@ class EmployeeLeaveController extends Controller
     {
         $leaveDate = date('Y-m-d', strtotime($leaveDate));
 
-        if (checkIfHoliday($leaveDate, $employee->location)) {
+        $holidayType = checkIfHoliday($leaveDate, $employee->location);
+        if (
+            $holidayType &&
+            ($employee->work_description != 'Non-Monthly' || $holidayType != 'Special Holiday')
+        ) {
             return 'Selected leave date is a holiday.';
         }
 
