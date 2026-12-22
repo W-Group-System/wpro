@@ -767,6 +767,21 @@
                                                     $undertime_hrs = 0;
                                                 }
                                         }
+
+                                        // Use clock-in time to identify the worked half and deduct its late time from regular hours.
+                                        if($abs_half == .5 && $time_start && $time_end && $employee_schedule)
+                                        {
+                                            $time_in = strtotime($time_start);
+                                            $schedule_start = strtotime(date('Y-m-d', $time_in) . ' ' . $employee_schedule['time_in_to']);
+                                            $half_day_hours = $schedule_hours / 2;
+                                            $half_day_start = $schedule_start + (($half_day_hours + 1) * 3600);
+                                            $expected_start = $time_in >= $half_day_start ? $half_day_start : $schedule_start;
+                                            $late_hours = max(0, ($time_in - $expected_start) / 3600);
+                                            $late = round($late_hours * 60, 2);
+                                            $undertime_hrs = 0;
+                                            $work = max(0, round($half_day_hours - $late_hours, 2));
+                                        }
+
                                         
                                         $overtime = $overtime+$late_diff_hours;
                                     @endphp
