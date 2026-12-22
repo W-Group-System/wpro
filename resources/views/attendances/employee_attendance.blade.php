@@ -382,7 +382,7 @@
                                                 
                                     @php
                                         $leave_count = 0;
-                                        //added this variable abs_half
+                                        //added this variable to reflect lwop
                                         $abs_half = 0;
                                         if($if_leave)
                                         {
@@ -392,7 +392,7 @@
 
                                             {
                                                 $leave_count = 0;
-                                                
+                                                //added this variable to reflect lwop
                                                 $abs_half = $l[1];
                                             }
                                             // dd($leave_count);
