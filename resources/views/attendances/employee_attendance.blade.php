@@ -392,6 +392,8 @@
 
                                             {
                                                 $leave_count = 0;
+                                                
+                                                $abs_half = $l[1];
                                             }
                                             // dd($leave_count);
                                         }
