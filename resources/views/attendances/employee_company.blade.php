@@ -1198,22 +1198,49 @@
                                                         }
                                                         if($night_diff < 7)
                                                         {
+                                                            // Get the employee's scheduled night-differential hours.
                                                             $actual_night_diff = night_difference_per_company($nightdiff_start,$nightdiff_end);
                                                             ## Compute for eligible night differential overtime regardless of shift
                                                             $night_diff_ot = night_difference_per_company($time_start,$time_end)-$actual_night_diff;
                                                             // if ($employee_schedule) {
                                                             //     $isNightShift = strtotime($employee_schedule->time_in_to) > strtotime($employee_schedule->time_out_to);
-
                                                             //     if ($isNightShift) {
                                                             //         $night_diff_ot = night_difference_per_company($time_start,$time_end) - $actual_night_diff;
                                                             //     }
                                                             // }
                                                         }
-                                                        
+                                                        // start: REG OT ND Fix
+                                                        // Identify night shift by comparing the scheduled in and out times.
+                                                        $isNightShift = strtotime($employee_schedule->time_in_to) > strtotime($employee_schedule->time_out_to);
+                                                        if (!$isNightShift)
+                                                        {
+                                                            // Regular shifts start OT ND at zero.
+                                                            $night_diff_ot = 0;
+                                                            if ($approved_overtime_hrs > 0)
+                                                            {
+                                                                // Check every approved overtime record.
+                                                                foreach ($emp->approved_ots as $approved_ot)
+                                                                {
+                                                                    // Only use an OT record filed for this attendance date.
+                                                                    if (date('Y-m-d', strtotime($approved_ot->ot_date)) != date('Y-m-d', strtotime($date_r))) continue;
+                                                                    // Use the latest start among attendance, approved OT, and scheduled out time.
+                                                                    $ot_start = max(strtotime($time_start), strtotime($approved_ot->start_time), strtotime($end_schedule));
+                                                                    // Use the earliest end among actual attendance and approved OT.
+                                                                    $ot_end = min(strtotime($time_end), strtotime($approved_ot->end_time));
+                                                                    // Skip when actual and approved overtime do not overlap.
+                                                                    if ($ot_end <= $ot_start) continue;
+                                                                    // Calculate the overlapping approved OT during night-differential hours.
+                                                                    $night_diff_ot += night_difference_per_company(
+                                                                        date('Y-m-d H:i:s', $ot_start),
+                                                                        date('Y-m-d H:i:s', $ot_end)
+                                                                    );
+                                                                }
+                                                                // Prevent OT ND from exceeding approved overtime hours.
+                                                                $night_diff_ot = min($night_diff_ot, $approved_overtime_hrs);
+                                                            }
+                                                        }
+                                                        //End
                                                     }
-                                                     
-                                                    
-                                                    
                                                 }
                                                 if($night_diff_ot < .5)
                                                 {
