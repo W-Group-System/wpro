@@ -1958,6 +1958,7 @@ class EmployeeController extends Controller
                                 // ->where('employee_code','A3152721')
                                 // ->where('employee_code','A189123')
                                 // ->where('employee_code','A3155322')
+                                ->where('employee_code', 'A306407')
                                 ;
             if($department){
                 $emp_data = $emp_data->where('department_id', $department);

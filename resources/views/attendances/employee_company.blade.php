@@ -1200,16 +1200,10 @@
                                                         {
                                                             // Get the employee's scheduled night-differential hours.
                                                             $actual_night_diff = night_difference_per_company($nightdiff_start,$nightdiff_end);
-                                                            // Mark the eligible OT ND formula.
                                                             ## Compute for eligible night differential overtime regardless of shift
-                                                            // Subtract scheduled night hours from actual night hours.
                                                             $night_diff_ot = night_difference_per_company($time_start,$time_end)-$actual_night_diff;
-                                                            // Check whether the employee schedule is available.
                                                             // if ($employee_schedule) {
-                                                            //     // Identify whether the employee is on a night shift.
                                                             //     $isNightShift = strtotime($employee_schedule->time_in_to) > strtotime($employee_schedule->time_out_to);
-
-                                                            //     // Retain OT ND calculation for night shifts.
                                                             //     if ($isNightShift) {
                                                             //         $night_diff_ot = night_difference_per_company($time_start,$time_end) - $actual_night_diff;
                                                             //     }
