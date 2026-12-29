@@ -146,6 +146,8 @@
                                                 $subtotal_rd_nd_ge = 0;
                                                 
                                                 $previous_abs = 0;
+                                                // Fix holiday: it must be 0 since employee is absent before holiday
+                                                $last_scheduled_workday_absent = null;
                                             @endphp
 
                                             @foreach($date_range as $date_r)
@@ -2095,6 +2097,14 @@
                                                         $work = $schedule_hours;
                                                     }
                                                 }
+                                                // Fix holiday: it must be 0 since employee is absent before holiday
+                                                if (
+                                                    $check_if_holiday &&
+                                                    $last_scheduled_workday_absent === true
+                                                ) {
+                                                    $work = 0;
+                                                }
+                                                //End
                                                 // End
                                                 $subtotal_abs += $abs;
                                                 $subtotal_leave_w_pay += $leave_count;
@@ -2108,6 +2118,14 @@
                                                 $subtotal_rd_ot_ge += $restday_ot_ge;
                                                 $subtotal_rd_nd += $restnd;
                                                 $subtotal_rd_nd_ge += 0;
+                                                // Fix holiday: it must be 0 since employee is absent before holiday
+                                                if (
+                                                    !$check_if_holiday &&
+                                                    $employee_schedule &&
+                                                    !empty($employee_schedule->time_in_from)
+                                                ) {
+                                                    $last_scheduled_workday_absent = ($abs - $leave_count) > 0;
+                                                }
                                                
                                                 @endphp
                                                 <td @if($abs-$leave_count>0) class='bg-danger'@endif ><input type="hidden" name="employees[{{ $emp->employee_code }}][{{$date_r}}][abs]" value="{{$abs}}">{{number_format($abs,2)}}</td>

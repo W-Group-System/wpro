@@ -127,6 +127,7 @@
                                     $subtotal_rd_ot_ge = 0;
                                     $subtotal_rd_nd = 0;
                                     $subtotal_rd_nd_ge = 0;
+                                    $last_scheduled_workday_absent = null;
                                 @endphp
 
                                 @foreach($date_range as $date_r)
@@ -622,6 +623,9 @@
                                                     $work = $schedule_hours;
                                                 }
                                                 // End: Approved OB holiday qualification.
+                                                if ($last_scheduled_workday_absent === true) {
+                                                    $work = 0;
+                                                }
                                             }
                                         }
                                     @endphp
@@ -1282,6 +1286,14 @@
                                         $subtotal_rd_ot_ge += $restday_ot_ge;
                                         $subtotal_rd_nd += $restnd;
                                         $subtotal_rd_nd_ge += 0;
+                                        // 
+                                        if (
+                                            !$check_if_holiday &&
+                                            $employee_schedule &&
+                                            !empty($employee_schedule->time_in_from)
+                                        ) {
+                                            $last_scheduled_workday_absent = ($abs - $leave_count) > 0;
+                                        }
                                     @endphp
                                     <td @if($abs-$leave_count>0) class='bg-danger'@endif ><input type="hidden" name="employees[{{ $emp->employee_code }}][{{$date_r}}][abs]" value="{{$abs}}">{{number_format($abs,2)}}</td>
                                     <td ><input type="hidden" name="employees[{{ $emp->employee_code }}][{{$date_r}}][lv_w_pay]" value="{{$leave_count}}">{{$leave_count}}</td>
