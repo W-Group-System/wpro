@@ -1592,8 +1592,15 @@
                                                         });
                                                         if (in_array($check_if_holiday, ['Regular Holiday', 'Legal Holiday'])) {
 
+                                                            // Fix Non Monthly Holiday Pay if have filed leave
                                                             if ($emp->work_description == 'Non-Monthly') {
-                                                                if ($emp->level != 5 && $previous_attendance) {
+                                                                if (
+                                                                    $emp->level != 5 &&
+                                                                    (
+                                                                        $previous_attendance ||
+                                                                        $previous_leave_with_pay
+                                                                    )
+                                                                ) {
                                                                     $holiday_pay_qualified = true;
                                                                 }
                                                             } else {
